@@ -289,6 +289,39 @@
             "hostType": "npm",
             "matchHost": "https://repox.jfrog.io/artifactory/api/npm/npm/",
             "token": "{{ secrets.REPOX_TOKEN }}"
+        },
+        {
+            "matchHost": "repox.sonar.build",
+            "token": "{{ secrets.REPOX_TOKEN }}"
+        },
+        {
+            "hostType": "pypi",
+            "matchHost": "repox.sonar.build",
+            "token": "{{ secrets.REPOX_TOKEN }}"
+        },
+        {
+            "description": "uv/pip: Artifactory PyPI API path used by some indexes and by Renovate extra index URLs",
+            "hostType": "pypi",
+            "matchHost": "https://repox.sonar.build/artifactory/api/pypi/",
+            "username": "renovate-read",
+            "password": "{{ secrets.REPOX_TOKEN }}"
+        },
+        {
+            "hostType": "nuget",
+            "matchHost": "repox.sonar.build",
+            "username": "renovate-read",
+            "password": "{{ secrets.REPOX_TOKEN }}"
+        },
+        {
+            "hostType": "npm",
+            "matchHost": "repox.sonar.build",
+            "token": "{{ secrets.REPOX_TOKEN }}"
+        },
+        {
+            "description": "Yarn Berry only: exact matchHost required to inject auth into .yarnrc.yml npmRegistries (generic repox.sonar.build rule above is insufficient)",
+            "hostType": "npm",
+            "matchHost": "https://repox.sonar.build/artifactory/api/npm/npm/",
+            "token": "{{ secrets.REPOX_TOKEN }}"
         }
     ],
     "customManagers": [

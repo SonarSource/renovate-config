@@ -42,7 +42,7 @@ Maven and Gradle dependency version lookups use Repox through Renovate's Maven d
 
 #### Authentication
 
-Provides authentication credentials to https://repox.jfrog.io. The following package managers were tested for compatibility: `npm`, `maven`, `gradle`, `pipenv`, `poetry`, `nuget`, and `uv`.
+Provides authentication credentials to https://repox.jfrog.io and to the production JFrog Edge at https://repox.sonar.build, so repositories can reference either host. Default lookups go through https://repox.jfrog.io. The following package managers were tested for compatibility: `npm`, `maven`, `gradle`, `pipenv`, `poetry`, `nuget`, and `uv`.
 
 The preset reads credentials from the `REPOX_TOKEN` Renovate secret. Self-hosted and local runs must supply this secret or equivalent `hostRules` credentials. For local runs, see [local testing](#local-testing).
 
