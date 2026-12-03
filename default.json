@@ -349,7 +349,7 @@
             ],
             "matchCurrentValue": "/^v5\\.([0-2]\\.\\d+|3\\.0)$/",
             "replacementName": "step-security/mise-action",
-            "replacementVersion": "v5.3.0"
+            "replacementVersionTemplate": "v5.3.0"
         },
         {
             "description": "Keep upstream jdx/mise-action v5 at or below the newest StepSecurity v5 release so it stays replaceable",
