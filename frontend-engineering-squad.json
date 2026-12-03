@@ -140,17 +140,5 @@
             ],
             "dependencyDashboardApproval": true
         }
-    ],
-    "customManagers": [
-        {
-            "description": "Custom manager for netlify.toml files to update the version of a dependency defined with renovate comments.",
-            "customType": "regex",
-            "managerFilePatterns": [
-                "/(^|/|\\.)netlify.toml$/"
-            ],
-            "matchStrings": [
-                "# renovate: datasource=(?<datasource>[a-zA-Z0-9-._]+?) depName=(?<depName>[^\\s]+?)(?: (lookupName|packageName)=(?<packageName>[^\\s]+?))?(?: versioning=(?<versioning>[^\\s]+?))?(?: extractVersion=(?<extractVersion>[^\\s]+?))?(?: registryUrl=(?<registryUrl>[^\\s]+?))?\\s+.*\\s+[A-Za-z0-9_]+?_VERSION\\s?=\\s?[\"']?(?<currentValue>.+?)[\"']?\\s"
-            ]
-        }
     ]
 }
