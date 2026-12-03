@@ -352,15 +352,15 @@
             "replacementVersionTemplate": "v5.3.0"
         },
         {
-            "description": "Keep upstream jdx/mise-action v5 at or below the newest StepSecurity v5 release so it stays replaceable",
+            "description": "Keep upstream jdx/mise-action v0 to v5.3.0 at or below the newest StepSecurity v5 release so it stays replaceable",
             "matchManagers": [
                 "github-actions"
             ],
             "matchPackageNames": [
                 "/^jdx/mise-action$/i"
             ],
-            "matchCurrentValue": "/^v5\\.([0-2]\\.\\d+|3\\.0)$/",
-            "allowedVersions": "/^v5\\.([0-2]\\.\\d+|3\\.0)$/"
+            "matchCurrentValue": "/^v([0-4]\\.\\d+\\.\\d+|5\\.([0-2]\\.\\d+|3\\.0))$/",
+            "allowedVersions": "/^v([0-4]\\.\\d+\\.\\d+|5\\.([0-2]\\.\\d+|3\\.0))$/"
         },
         {
             "description": "Replacement updates have no release timestamp, so the minimumReleaseAge gate would keep them pending",
