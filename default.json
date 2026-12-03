@@ -280,7 +280,7 @@
                 "/^Swatinem/rust-cache$/i",
                 "/^softprops/action-gh-release$/i"
             ],
-            "matchCurrentValue": "/^v\\d+(\\.\\d+){0,2}$/",
+            "matchCurrentValue": "/^v\\d+\\.\\d+\\.\\d+$/",
             "replacementNameTemplate": "step-security/{{{replace '^[^/]+/' '' packageName}}}"
         },
         {
@@ -291,7 +291,7 @@
             "matchDepTypes": [
                 "action"
             ],
-            "matchCurrentValue": "/^v\\d+(\\.\\d+){0,2}$/",
+            "matchCurrentValue": "/^v\\d+\\.\\d+\\.\\d+$/",
             "matchPackageNames": [
                 "/^runs-on/cache$/i"
             ],
@@ -304,7 +304,7 @@
             "matchDepTypes": [
                 "action"
             ],
-            "matchCurrentValue": "/^v\\d+(\\.\\d+){0,2}$/",
+            "matchCurrentValue": "/^v\\d+\\.\\d+\\.\\d+$/",
             "matchPackageNames": [
                 "/^gradle/actions$/i"
             ],
@@ -317,7 +317,7 @@
             "matchDepTypes": [
                 "action"
             ],
-            "matchCurrentValue": "/^v\\d+(\\.\\d+){0,2}$/",
+            "matchCurrentValue": "/^v\\d+\\.\\d+\\.\\d+$/",
             "matchPackageNames": [
                 "/^tj-actions/glob$/i"
             ],
@@ -330,7 +330,7 @@
             "matchDepTypes": [
                 "action"
             ],
-            "matchCurrentValue": "/^v\\d+(\\.\\d+){0,2}$/",
+            "matchCurrentValue": "/^v\\d+\\.\\d+\\.\\d+$/",
             "matchPackageNames": [
                 "/^renovatebot/github-action$/i"
             ],
@@ -347,7 +347,7 @@
             "matchPackageNames": [
                 "/^jdx/mise-action$/i"
             ],
-            "matchCurrentValue": "/^v5\\.[0-3]\\.\\d+$/",
+            "matchCurrentValue": "/^v5\\.([0-2]\\.\\d+|3\\.0)$/",
             "replacementName": "step-security/mise-action",
             "replacementVersion": "v5.3.0"
         },
@@ -359,8 +359,18 @@
             "matchPackageNames": [
                 "/^jdx/mise-action$/i"
             ],
-            "matchCurrentValue": "/^v5\\.[0-3]\\./",
-            "allowedVersions": "/^v5\\.[0-3]\\.\\d+$/"
+            "matchCurrentValue": "/^v5\\.([0-2]\\.\\d+|3\\.0)$/",
+            "allowedVersions": "/^v5\\.([0-2]\\.\\d+|3\\.0)$/"
+        },
+        {
+            "description": "Replacement updates have no release timestamp, so the minimumReleaseAge gate would keep them pending",
+            "matchManagers": [
+                "github-actions"
+            ],
+            "matchUpdateTypes": [
+                "replacement"
+            ],
+            "minimumReleaseAge": "0 days"
         }
     ],
     "hostRules": [
