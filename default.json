@@ -370,7 +370,28 @@
             "matchUpdateTypes": [
                 "replacement"
             ],
-            "minimumReleaseAge": "0 days"
+            "minimumReleaseAge": "0 days",
+            "matchPackageNames": [
+                "/^jdx/mise-action$/i",
+                "/^jfrog/setup-jfrog-cli$/i",
+                "/^LoveToKnow/slackify-markdown-action$/i",
+                "/^8398a7/action-slack$/i",
+                "/^rtCamp/action-slack-notify$/i",
+                "/^re-actors/alls-green$/i",
+                "/^peter-evans/create-pull-request$/i",
+                "/^astral-sh/setup-uv$/i",
+                "/^tj-actions/changed-files$/i",
+                "/^hashicorp/setup-terraform$/i",
+                "/^dorny/test-reporter$/i",
+                "/^nick-fields/retry$/i",
+                "/^dorny/paths-filter$/i",
+                "/^Swatinem/rust-cache$/i",
+                "/^softprops/action-gh-release$/i",
+                "/^runs-on/cache$/i",
+                "/^gradle/actions$/i",
+                "/^tj-actions/glob$/i",
+                "/^renovatebot/github-action$/i"
+            ]
         }
     ],
     "hostRules": [
