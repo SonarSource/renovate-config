@@ -254,6 +254,144 @@
                 "branchTopic": "mise"
             },
             "commitMessageExtra": "to {{newVersion}}"
+        },
+        {
+            "description": "Replace third-party actions with their StepSecurity maintained copy at the same version; no update is proposed when StepSecurity has no tag for that version, so this never downgrades",
+            "matchManagers": [
+                "github-actions"
+            ],
+            "matchDepTypes": [
+                "action"
+            ],
+            "matchPackageNames": [
+                "/^jdx/mise-action$/i",
+                "/^jfrog/setup-jfrog-cli$/i",
+                "/^LoveToKnow/slackify-markdown-action$/i",
+                "/^8398a7/action-slack$/i",
+                "/^rtCamp/action-slack-notify$/i",
+                "/^re-actors/alls-green$/i",
+                "/^peter-evans/create-pull-request$/i",
+                "/^astral-sh/setup-uv$/i",
+                "/^tj-actions/changed-files$/i",
+                "/^hashicorp/setup-terraform$/i",
+                "/^dorny/test-reporter$/i",
+                "/^nick-fields/retry$/i",
+                "/^dorny/paths-filter$/i",
+                "/^Swatinem/rust-cache$/i",
+                "/^softprops/action-gh-release$/i"
+            ],
+            "matchCurrentValue": "/^v\\d+\\.\\d+\\.\\d+$/",
+            "replacementNameTemplate": "step-security/{{{replace '^[^/]+/' '' packageName}}}"
+        },
+        {
+            "description": "Replace renamed actions with their StepSecurity copy at the same version; sub-action paths are kept",
+            "matchManagers": [
+                "github-actions"
+            ],
+            "matchDepTypes": [
+                "action"
+            ],
+            "matchCurrentValue": "/^v\\d+\\.\\d+\\.\\d+$/",
+            "matchPackageNames": [
+                "/^runs-on/cache$/i"
+            ],
+            "replacementName": "step-security/runs-on-cache"
+        },
+        {
+            "matchManagers": [
+                "github-actions"
+            ],
+            "matchDepTypes": [
+                "action"
+            ],
+            "matchCurrentValue": "/^v\\d+\\.\\d+\\.\\d+$/",
+            "matchPackageNames": [
+                "/^gradle/actions$/i"
+            ],
+            "replacementName": "step-security/gradle-actions"
+        },
+        {
+            "matchManagers": [
+                "github-actions"
+            ],
+            "matchDepTypes": [
+                "action"
+            ],
+            "matchCurrentValue": "/^v\\d+\\.\\d+\\.\\d+$/",
+            "matchPackageNames": [
+                "/^tj-actions/glob$/i"
+            ],
+            "replacementName": "step-security/tj-actions-glob"
+        },
+        {
+            "matchManagers": [
+                "github-actions"
+            ],
+            "matchDepTypes": [
+                "action"
+            ],
+            "matchCurrentValue": "/^v\\d+\\.\\d+\\.\\d+$/",
+            "matchPackageNames": [
+                "/^renovatebot/github-action$/i"
+            ],
+            "replacementName": "step-security/renovatebot-github-action"
+        },
+        {
+            "description": "jdx/mise-action v5.0 to v5.3 moves to the newest StepSecurity v5 release; raise the range and the version together when StepSecurity publishes a newer v5",
+            "matchManagers": [
+                "github-actions"
+            ],
+            "matchDepTypes": [
+                "action"
+            ],
+            "matchPackageNames": [
+                "/^jdx/mise-action$/i"
+            ],
+            "matchCurrentValue": "/^v5\\.([0-2]\\.\\d+|3\\.0)$/",
+            "replacementName": "step-security/mise-action",
+            "replacementVersionTemplate": "v5.3.0"
+        },
+        {
+            "description": "Keep upstream jdx/mise-action v0 to v5.3.0 at or below the newest StepSecurity v5 release so it stays replaceable",
+            "matchManagers": [
+                "github-actions"
+            ],
+            "matchPackageNames": [
+                "/^jdx/mise-action$/i"
+            ],
+            "matchCurrentValue": "/^v([0-4]\\.\\d+\\.\\d+|5\\.([0-2]\\.\\d+|3\\.0))$/",
+            "allowedVersions": "/^v([0-4]\\.\\d+\\.\\d+|5\\.([0-2]\\.\\d+|3\\.0))$/"
+        },
+        {
+            "description": "Replacement updates have no release timestamp, so the minimumReleaseAge gate would keep them pending",
+            "matchManagers": [
+                "github-actions"
+            ],
+            "matchUpdateTypes": [
+                "replacement"
+            ],
+            "minimumReleaseAge": "0 days",
+            "matchPackageNames": [
+                "/^jdx/mise-action$/i",
+                "/^jfrog/setup-jfrog-cli$/i",
+                "/^LoveToKnow/slackify-markdown-action$/i",
+                "/^8398a7/action-slack$/i",
+                "/^rtCamp/action-slack-notify$/i",
+                "/^re-actors/alls-green$/i",
+                "/^peter-evans/create-pull-request$/i",
+                "/^astral-sh/setup-uv$/i",
+                "/^tj-actions/changed-files$/i",
+                "/^hashicorp/setup-terraform$/i",
+                "/^dorny/test-reporter$/i",
+                "/^nick-fields/retry$/i",
+                "/^dorny/paths-filter$/i",
+                "/^Swatinem/rust-cache$/i",
+                "/^softprops/action-gh-release$/i",
+                "/^runs-on/cache$/i",
+                "/^gradle/actions$/i",
+                "/^tj-actions/glob$/i",
+                "/^renovatebot/github-action$/i"
+            ]
         }
     ],
     "hostRules": [
