@@ -413,14 +413,15 @@
             ],
             "matchPackageNames": [
                 "/^(?:(?:docker\\.io|index\\.docker\\.io|registry\\.hub\\.docker\\.com)\\/)?hashicorp\\//i",
-                "/^(?:docker\\.io\\/)?(?:library\\/)?(terraform|vault|consul|nomad|packer|boundary|waypoint|vagrant)$/i"
+                "/^(?:(?:docker\\.io|index\\.docker\\.io|registry\\.hub\\.docker\\.com)\\/)?(?:library\\/)?(terraform|vault|consul|nomad|packer|boundary|waypoint|vagrant)$/i"
             ],
             "enabled": false
         },
         {
-            "description": "Temporarily pause HashiCorp release datasource updates during the HCSEC-2026-64 investigation",
+            "description": "Temporarily pause Terraform registry module and provider updates across managers during the HCSEC-2026-64 investigation",
             "matchDatasources": [
-                "hashicorp"
+                "terraform-module",
+                "terraform-provider"
             ],
             "enabled": false
         },

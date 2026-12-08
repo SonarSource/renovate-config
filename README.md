@@ -40,11 +40,12 @@ The preset also includes an additional non-manager grouping rule that groups all
 
 The shared preset temporarily disables the entire `terraform` manager in response to
 [HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844).
-This also pauses third-party Terraform providers and modules. HashiCorp has not identified
+This also pauses third-party Terraform providers and modules. Registry module and provider
+updates are paused across managers, including Terragrunt. HashiCorp has not identified
 evidence that published releases were compromised; the pause is a precaution during its investigation.
 
 Other managers remain active. Targeted rules pause HashiCorp GitHub releases, tags and
-actions, the HashiCorp release datasource, HashiCorp Docker images, and HashiCorp tool
+actions, HashiCorp Docker images, and HashiCorp tool
 aliases in mise and asdf. These include Terraform, Vault, Consul, Nomad, Packer, Boundary,
 Waypoint, Vagrant, terraform-ls, Sentinel and HCP. The pause also covers the StepSecurity
 copy of `setup-terraform`, so action replacement cannot bypass it. Unrelated tools and
