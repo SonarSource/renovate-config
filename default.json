@@ -418,7 +418,7 @@
             "enabled": false
         },
         {
-            "description": "Temporarily pause Terraform registry module and provider updates across managers during the HCSEC-2026-64 investigation",
+            "description": "Temporarily pause Terraform registry modules and providers (any manager, e.g. terragrunt) during the HCSEC-2026-64 investigation",
             "matchDatasources": [
                 "terraform-module",
                 "terraform-provider"
