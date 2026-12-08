@@ -36,6 +36,28 @@ To reduce Renovate PR volume, the shared `default` preset groups updates by mana
 Manager-based groups currently include: `github-actions`, `maven`, `gradle` (including `gradle-wrapper`), `npm`, `poetry`, `pipenv`, `pip_requirements`, `nuget`, `terraform`, `helmfile`, and `mise`.
 The preset also includes an additional non-manager grouping rule that groups all `mise` updates together.
 
+#### Temporary pause for HashiCorp updates
+
+The shared preset temporarily disables the entire `terraform` manager in response to
+[HCSEC-2026-64](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844).
+This also pauses third-party Terraform providers and modules. HashiCorp has not identified
+evidence that published releases were compromised; the pause is a precaution during its investigation.
+
+Other managers remain active. Targeted rules pause HashiCorp GitHub releases, tags and
+actions, the HashiCorp release datasource, HashiCorp Docker images, and HashiCorp tool
+aliases in mise and asdf. These include Terraform, Vault, Consul, Nomad, Packer, Boundary,
+Waypoint, Vagrant, terraform-ls, Sentinel and HCP. The pause also covers the StepSecurity
+copy of `setup-terraform`, so action replacement cannot bypass it. Unrelated tools and
+packages remain subject to the existing update policy.
+
+Consumer repositories can override shared settings. Private mirrors, renamed packages
+and custom download sources with different identities need a separate check by their owners.
+
+There is no automatic expiry. A maintainer must review HashiCorp follow-up guidance and
+confirm that automated upgrades can resume after the investigation and relevant credential
+remediation. Then remove `terraform.enabled: false` and the temporary HashiCorp package
+rules from `default.json` in a reviewed change. Keep the existing grouping and replacement rules.
+
 #### Maven registries
 
 Maven and Gradle dependency version lookups use Repox through Renovate's Maven datasource. Internal SonarSource release artifacts keep their dedicated registry. This routing applies to both Mend-hosted and self-hosted Renovate, independently of Maven and Gradle build settings.

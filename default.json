@@ -392,6 +392,58 @@
                 "/^tj-actions/glob$/i",
                 "/^renovatebot/github-action$/i"
             ]
+        },
+        {
+            "description": "Temporarily pause HashiCorp release and action updates during the HCSEC-2026-64 investigation",
+            "matchDatasources": [
+                "github-releases",
+                "github-tags",
+                "github-digest",
+                "git-refs"
+            ],
+            "matchPackageNames": [
+                "/^hashicorp\\//i"
+            ],
+            "enabled": false
+        },
+        {
+            "description": "Temporarily pause HashiCorp Docker images during the HCSEC-2026-64 investigation",
+            "matchDatasources": [
+                "docker"
+            ],
+            "matchPackageNames": [
+                "/^(?:(?:docker\\.io|index\\.docker\\.io|registry\\.hub\\.docker\\.com)\\/)?hashicorp\\//i",
+                "/^(?:docker\\.io\\/)?(?:library\\/)?(terraform|vault|consul|nomad|packer|boundary|waypoint|vagrant)$/i"
+            ],
+            "enabled": false
+        },
+        {
+            "description": "Temporarily pause HashiCorp release datasource updates during the HCSEC-2026-64 investigation",
+            "matchDatasources": [
+                "hashicorp"
+            ],
+            "enabled": false
+        },
+        {
+            "description": "Temporarily pause HashiCorp tool aliases during the HCSEC-2026-64 investigation",
+            "matchManagers": [
+                "mise",
+                "asdf"
+            ],
+            "matchDepNames": [
+                "/^(?:(?:asdf|core):)?(?:terraform|vault|consul|nomad|packer|boundary|waypoint|vagrant|terraform-ls|sentinel|hcp)$/i"
+            ],
+            "enabled": false
+        },
+        {
+            "description": "Temporarily pause setup-terraform replacements during the HCSEC-2026-64 investigation",
+            "matchManagers": [
+                "github-actions"
+            ],
+            "matchPackageNames": [
+                "/^step-security\\/setup-terraform$/i"
+            ],
+            "enabled": false
         }
     ],
     "hostRules": [
@@ -482,5 +534,8 @@
             "extractVersionTemplate": "^v(?<version>.*)$",
             "versioningTemplate": "regex:^(?<minor>\\d{4})\\.(?<patch>\\d+)\\.(?<build>\\d+)$"
         }
-    ]
+    ],
+    "terraform": {
+        "enabled": false
+    }
 }
