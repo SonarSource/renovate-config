@@ -45,8 +45,9 @@ updates are paused across managers, including Terragrunt. HashiCorp has not iden
 evidence that published releases were compromised; the pause is a precaution during its investigation.
 
 Other managers remain active. Targeted rules pause HashiCorp GitHub releases, tags and
-actions, HashiCorp Docker images, and HashiCorp tool
-aliases in mise and asdf. These include Terraform, Vault, Consul, Nomad, Packer, Boundary,
+actions, HashiCorp Docker images, the `vault` chart from `https://helm.releases.hashicorp.com`,
+and HashiCorp tool aliases in mise and asdf. These aliases include Terraform, Vault,
+Consul, Nomad, Packer, Boundary,
 Waypoint, Vagrant, terraform-ls, Sentinel and HCP. The pause also covers the StepSecurity
 copy of `setup-terraform`, so action replacement cannot bypass it. Unrelated tools and
 packages remain subject to the existing update policy.
